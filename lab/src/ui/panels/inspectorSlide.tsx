@@ -11,6 +11,7 @@ import { RecipePanel } from './recipe';
 import { WandSparkles } from 'lucide-react';
 import { useMemo, useRef } from 'react';
 import { designCheck, typeScaleNote } from '../../designs';
+import { DesignIdeas, DesignIdeasButton } from './DesignIdeas';
 
 /** Front | Back, on a slide with Flip to facts: which face the canvas shows, so the back's heading and
  *  words are edited where they are, on the canvas, like the front's. The show still turns it over on a
@@ -112,8 +113,10 @@ export function SlideDesign() {
         <Row label="Background" info="Shown beneath all layers."><ColorField value={slide.background} onChange={(v, m) => updateSlide((s) => { s.background = v; }, m)} /></Row>
         <GroundRow />
         <FaceRow />
+        <DesignIdeasButton />
         <button className="btn-soft tidy" onClick={tidySlide} title="Even out every row and column on this slide: one gap, one edge, one width each."><WandSparkles size={13} />Tidy up this slide</button>
       </Section>
+      <DesignIdeas />
       <Section title="Speaker notes">
         <textarea className="textarea" placeholder="What you want to say on this slide… (press N while presenting)" value={slide.notes} onFocus={() => (nm.current = newGesture())} onChange={(e) => updateSlide((s) => { s.notes = e.target.value; }, nm.current)} onKeyDown={(e) => e.stopPropagation()} />
       </Section>

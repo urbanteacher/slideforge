@@ -44,6 +44,8 @@ interface State {
   galleryOpen: boolean;
   /** What a click in the Gallery does: add a slide after this one, or give this slide that layout (Change layout). */
   galleryMode: 'insert' | 'change';
+  /** The slide panel shows Design ideas: this slide in the layouts that fit it (ui/panels/DesignIdeas.tsx). */
+  designIdeas: boolean;
   /** Block view: every slide at once, to rearrange them (⌘G, or the grid on the canvas bar). */
   sorterOpen: boolean;
   /** The right-hand panel folded away, so the canvas has the width (the canvas bar's panel button). Remembered in this browser. */
@@ -133,6 +135,7 @@ export const useStore = create<State>((set, get) => ({
   partId: null,
   galleryOpen: false,
   galleryMode: 'insert',
+  designIdeas: false,
   sorterOpen: false,
   panelHidden: (() => { try { return localStorage.getItem('sf-lab-panel') === 'hidden'; } catch { return false; } })(),
   leftHidden: (() => { try { return localStorage.getItem('sf-lab-left') === 'hidden'; } catch { return false; } })(),

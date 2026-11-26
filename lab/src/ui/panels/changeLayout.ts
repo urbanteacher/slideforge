@@ -1,4 +1,4 @@
-import { DEFAULT_THEME, layoutFor, relayout, relayoutBlocked, syncHeaderFooter, themeOf, type LayoutDef } from '../../layouts';
+import { DEFAULT_THEME, layoutFor, relayout, relayoutBlocked, setSlideGround, syncHeaderFooter, themeOf, type LayoutDef } from '../../layouts';
 import { addCommands } from '../../shell';
 import { useStore } from '../../store';
 
@@ -26,6 +26,8 @@ export function changeLayout(layout: LayoutDef) {
     const i = d.slides.findIndex((x) => x.id === old.id);
     if (i < 0) return;
     d.slides[i] = slide;
+    // The slide keeps its ground (quiet, loud): the new layout is drawn on it.
+    if (old.ground) setSlideGround(d, slide.id, old.ground);
     if (d.headerFooter?.enabled || slide.headerFooter) syncHeaderFooter(d);
   });
   st.set({ selectedId: null, galleryOpen: false, galleryMode: 'insert' });

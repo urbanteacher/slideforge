@@ -34,7 +34,8 @@ function titleOf(layers: Layer[]): Layer | undefined {
 }
 
 /** A heading set smaller than the title: the head of a card, a term, a step. */
-const isHead = (l: Layer, title?: Layer) => l !== title && (l.name === 'Heading' || l.params.cardPart === 'head');
+const HEAD_GROUPS = new Set(['card-heads', 'terms', 'branches', 'steps', 'points']);
+const isHead = (l: Layer, title?: Layer) => l !== title && (l.name === 'Heading' || l.params.cardPart === 'head' || HEAD_GROUPS.has(String(l.params.fitGroup ?? '')));
 
 export interface Relayout { slide: Slide; leftover: string[]; picturesLeft: number }
 

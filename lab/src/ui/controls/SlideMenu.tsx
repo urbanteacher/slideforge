@@ -1,4 +1,5 @@
-import { ClipboardPaste, Copy, CopyPlus, Eye, EyeOff, GraduationCap, ImageDown, LayoutTemplate, Presentation, Trash2 } from 'lucide-react';
+import { ClipboardPaste, Copy, CopyPlus, Eye, EyeOff, GraduationCap, ImageDown, LayoutTemplate, Presentation, Sparkles, Trash2 } from 'lucide-react';
+import { openDesignIdeas } from '../panels/DesignIdeas';
 import { openChangeLayout } from '../panels/changeLayout';
 import { exportSlide, type SlideFormat } from '../../export';
 import { useEffect, useState, type ReactNode } from 'react';
@@ -73,6 +74,7 @@ function items(id: string, close: () => void): ReactNode {
       <button onClick={run(() => slideClipboard.copy(id))}><Copy size={15} />Copy slide<small>⌘C</small></button>
       <button disabled={!slideClipboard.has()} onClick={run(() => { useStore.getState().selectSlide(id); slideClipboard.paste(); })}><ClipboardPaste size={15} />Paste slide after<small>⌘V</small></button>
       <button onClick={run(() => st.duplicateSlide(id))}><CopyPlus size={15} />Duplicate slide</button>
+      <button onClick={run(() => openDesignIdeas(id))}><Sparkles size={15} />Design ideas</button>
       <button onClick={run(() => openChangeLayout(id))}><LayoutTemplate size={15} />Change layout…</button>
       <button onClick={run(() => toggleHidden(id))}>{s.hidden ? <Eye size={15} /> : <EyeOff size={15} />}{s.hidden ? 'Show in the presentation and the PDF' : 'Hide from the presentation and the PDF'}</button>
       <button onClick={run(() => toggleTeacherOnly(id))} aria-pressed={s.audience === 'teacher'}><GraduationCap size={15} />{s.audience === 'teacher' ? 'Put back in the student copy' : 'Teacher only: leave out of the student copy'}</button>
