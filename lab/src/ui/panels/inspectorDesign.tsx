@@ -21,6 +21,9 @@ const BLENDS: { value: BlendMode; label: string }[] = [
   { value: 'add', label: 'Add' },
 ];
 
+/** Settings a teacher reaches for less often, folded until opened: how words are spaced, their effects and the block behind them. */
+const FOLDED = new Set(['Spacing', 'Effects', 'Block']);
+
 // ─── Design ─────────────────────────────────────────────────────────────────
 export function LayerDesign({ layer, picture = false }: { layer: Layer; picture?: boolean }) {
   const k = kind(layer.kind);
@@ -63,7 +66,7 @@ export function LayerDesign({ layer, picture = false }: { layer: Layer; picture?
   });
 
   const paramSections = groups.map((g) => (
-    <Section key={g.name} title={g.name}>
+    <Section key={g.name} title={g.name} defaultOpen={picture || !FOLDED.has(g.name)}>
       {g.defs.map((d) => <ParamRow key={d.key} layer={layer} def={d} setParam={setParam} />)}
       {g.name === 'Origin' && k.mouseParam && (
         <Row label="Follow mouse" info="The origin tracks the pointer, in the editor and when presenting.">
@@ -96,7 +99,6 @@ export function LayerDesign({ layer, picture = false }: { layer: Layer; picture?
           </Row>
         </Section>
       )}
-      <div className="desc">{k.description}</div>
       {k.content && layer.kind !== 'text' && (layer.kind === 'chart' || k.params.some((d) => d.type === 'text')) && (
         <div className="desc on-canvas">{layer.kind === 'chart' ? 'Double-click the chart to change its labels and values, or add a bar.' : 'Double-click it on the slide to change the words.'}</div>
       )}

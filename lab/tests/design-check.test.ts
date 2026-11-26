@@ -110,3 +110,9 @@ test('the lesson\'s text sizes measure a slide again only when it changed', () =
   assert.ok(measured > 0 && measured <= first / 20, `one slide of 40 measured again (${measured} of ${first})`);
   ctx.measureText = m;
 });
+
+test('words sized to fill their box count at the size set, however they fall', () => {
+  const fill = (name: string, words: string, w: number) => text(name, words, 150, '#161616', { fit: 'fill' }, { x: 100, y: 100, w, h: 300, rot: 0 });
+  const titles = { height: 1080, slides: [slide([fill('A', 'Short', 1600)]), slide([fill('B', 'A much longer title than that', 900)]), slide([fill('C', 'Middling title', 1200)])] } as unknown as Deck;
+  assert.deepEqual(deckTextSizes(titles), [150]);
+});

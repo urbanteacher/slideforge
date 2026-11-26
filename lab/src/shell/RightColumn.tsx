@@ -28,18 +28,17 @@ export function RightColumn({ embedded }: { embedded: boolean }) {
   );
 }
 
-/** What the inspector is showing, and where a change to it is kept. When a change can't be kept, it says why here. */
+/** What is out of the ordinary about what the inspector shows: a change that can't be kept, and why; a locked or hidden layer; a hidden slide. */
 function Where({ embedded }: { embedded: boolean }) {
   const layer = useStore(layerOf);
   const slide = useStore(slideOf);
-  const n = useStore((s) => s.deck.slides.indexOf(slideOf(s)) + 1);
-  const total = useStore((s) => s.deck.slides.length);
   const saveFailed = useStatus((s) => s.jobs.find((j) => j.id === 'autosave' && j.state === 'failed'));
   const tooNew = useStore((s) => s.deckTooNew);
-  const where = embedded ? 'saved with the lesson in this browser; SlideForge’s Library lists it' : 'saved with the deck in this browser';
+  const notes = tooNew !== null || saveFailed || layer?.locked || (layer && !layer.visible) || (!layer && slide.hidden);
+  // Where a change is kept is said once, in the top bar ("Saved in this browser"); here only what is out of the ordinary.
+  if (!notes) return null;
   return (
     <div className="insp-where">
-      <p>{layer ? <>This layer, on slide {n} of {total} · {where}.</> : <>Slide {n} of {total}: settings here change this slide only · {where}.</>}</p>
       {tooNew !== null && <p className="inline-warn" role="alert">{Number.isNaN(tooNew) ? <>This lesson says a version this studio can't read (it reads up to {DECK_VERSION}).</> : <>This lesson was saved by a newer version of the studio (format {tooNew}; this one reads up to {DECK_VERSION}).</>} It is shown as it came and is not saved here, so nothing the newer version added is lost. Reload the page to edit and save it.</p>}
       {saveFailed && <p className="inline-warn" role="alert">Can't save changes: {saveFailed.detail ?? 'the browser refused the write'}. What you see is on screen only until a save works{embedded ? '; File → Export keeps a copy now.' : '; File → Save deck file keeps a copy now.'}</p>}
       {layer?.locked && <p className="inline-note">Locked: it can't be dragged on the slide. Changes here still apply.</p>}

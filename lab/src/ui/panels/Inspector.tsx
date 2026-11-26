@@ -31,6 +31,9 @@ export function Inspector({ banner }: { banner?: ReactNode }) {
     : (chosen === 'picture' && layer?.kind !== 'image') || (chosen === 'video' && layer?.kind !== 'video') || (chosen === 'special' && !(layer && SPECIAL_TABS[layer.kind])) || (chosen === 'interact' && !layer) || (chosen === 'figure' && !words) ? 'design' : chosen;
   const set = useStore((s) => s.set);
   const k = layer ? kind(layer.kind) : null;
+  const n = useStore((s) => s.deck.slides.indexOf(slideOf(s)) + 1);
+  const total = useStore((s) => s.deck.slides.length);
+  const of = `Slide ${n} of ${total}`;
 
   return (
     <div className="insp-body">
@@ -38,12 +41,12 @@ export function Inspector({ banner }: { banner?: ReactNode }) {
         {layer && k ? (
           <>
             <div className="insp-ico"><KindIcon kind={layer.kind} size={18} /></div>
-            <div><div className="insp-title">{layer.name}</div><div className="insp-sub">{k.category === 'source' ? k.name : CATEGORY_LABEL[k.category]}</div></div>
+            <div title={k.description}><div className="insp-title">{layer.name}</div><div className="insp-sub">{k.category === 'source' ? k.name : CATEGORY_LABEL[k.category]} · {of}</div></div>
           </>
         ) : (
           <>
             <div className="insp-ico slide"><MonitorPlay size={18} /></div>
-            <div><div className="insp-title">Slide</div><div className="insp-sub">Nothing selected</div></div>
+            <div><div className="insp-title">Slide</div><div className="insp-sub">{of} · nothing selected</div></div>
           </>
         )}
       </div>

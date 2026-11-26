@@ -129,7 +129,8 @@ function slideTextSizes(s: Slide, deckH: number): number[] {
   const kept = SLIDE_SIZES.get(s);
   if (kept && kept.h === deckH && kept.asset === asset) return kept.sizes;
   const groups = groupSizes(s.layers);
-  const sizes = s.layers.filter((l) => textOf(l)).map((l) => drawnPx(l, groups, deckH));
+  // Words sized to fill their box are the layout's one display size however they fall, so they count at the size set.
+  const sizes = s.layers.filter((l) => textOf(l)).map((l) => (l.params.fit === 'fill' ? (Number(l.params.size) * 1080) / deckH : drawnPx(l, groups, deckH)));
   SLIDE_SIZES.set(s, { h: deckH, asset, sizes });
   return sizes;
 }
