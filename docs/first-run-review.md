@@ -230,9 +230,31 @@ The reviewers read code; nobody opened the app in a browser.
 
 - **Inferred from code, not seen on screen:** the theme-change colour clashes (#16) and
   the per-slide size drift from `fit: 'fill'`.
-- **Not run:** "Six sizes" designCheck firing on defaults.
+- **Since seen in the studio (26 November):** the "six sizes" check fired on the brand-new Lesson
+  starter, because titles sized to fill their box counted as different sizes. They now count at the size set. The
+  Lecture starter still reads as 9 sizes, which its layouts really set (216 down to 36): that waits on the unified
+  catalogue.
 - **Measured with node scripts:** the 52-template count and the 97-slide demo.
 - **Spot-checked against source:** the shrink floor, the 24px warning, the lesson
   layout count, the picture-side names, paired quiz slides, the shared `hidden` flag,
   the notes clip, the two-item New menu, "change layout" missing, and whole-box
   formatting.
+
+## 6. After the waves
+
+- **The right-hand panel is shorter (26 November).**
+  - Its header gives the slide count ("Text · Slide 1 of 9"). It says nothing about where changes are saved, since
+    the top bar already does, and it speaks up only for a failed save or a locked or hidden layer.
+  - A text's Spacing, Effects and Block are folded. The item's description is the header's tooltip.
+  - On the slide panel, Speaker notes sits under Slide, and Facts to check is folded until it has something to say.
+- **Design ideas (26 November)**, the studio's answer to PowerPoint's Designer.
+  - **Where:** a button on the slide panel, "Design ideas" in the slide menu, and ⌘K.
+  - **What:** it shows this slide, in its own words, in the layouts that fit it, at most six and at most two from a
+    gallery group. A click puts in the slide its thumbnail shows, and Undo puts it back.
+  - **How it picks (rules, not an AI, `lab/src/ui/panels/slideIdeas.ts`):** a layout is offered only when it loses
+    nothing (no words sent to the notes, no picture without a place) and invents nothing (no sample words, and no
+    chart, timer or table with sample figures). It must also not run several points into one line.
+  - **Sized to the slide:** Cards, Columns, Side heading and Journey are built with as many items as the slide has
+    points. Keywords and Mind map are built that way when the points have headings, so terms keep their meanings.
+  - **Change layout:** it now keeps the slide's ground, and it reads terms, steps and branches as headings.
+  - **Not yet:** an AI ranking of the ideas, and ideas for a slide made only of pictures.
