@@ -2,7 +2,7 @@ import { DECK_VERSION, createLayer, uid, type Deck, type LiveFigure, type Slide 
 import { videoEmbed } from '../engine';
 import { CHART_DARK, CHART_LIGHT } from '../charts';
 import { EXPERIMENTS, LOOKS, SCENES, experimentPreset } from '../experiments';
-import { LAYOUTS, blankSlide, explainSlide, resultsSlide, spotfakeSlide, sceneSlide, beforeAfterSlide, icebergSlide, shiftSlide, sourcecheckSlide, spectrumSlide, bulletsSlide, cardsSlide, chartSlide, codeSlide, experimentSlide, columnsSlide, compareSlide, exploreSlide, framedPictureSlide, simulationSlide, funnelSlide, gallerySlide, introductionSlide, journeySlide, keyfactSlide, keywordsSlide, mindmapSlide, orgchartSlide, pointsSlide, quoteSlide, railSlide, sectionSlide, sidecarTitleSlide, splitSlide, statsSlide, tableSlide, timelineSlide, titleSlide, gameClock, syncHeaderFooter, type LayoutStyle } from '../layouts';
+import { LAYOUTS, blankSlide, explainSlide, resultsSlide, spotfakeSlide, sceneSlide, beforeAfterSlide, icebergSlide, shiftSlide, sourcecheckSlide, spectrumSlide, bulletsSlide, cardsSlide, chartSlide, codeSlide, experimentSlide, columnsSlide, compareSlide, exploreSlide, framedPictureSlide, simulationSlide, funnelSlide, gallerySlide, introductionSlide, journeySlide, keyfactSlide, keywordsSlide, mindmapSlide, orgchartSlide, pointsSlide, quoteSlide, railSlide, sectionSlide, sidecarTitleSlide, splitSlide, statPanelsSlide, statsSlide, tableSlide, timelineSlide, titleSlide, gameClock, syncHeaderFooter, type LayoutStyle } from '../layouts';
 import { feedbackOf, gameSlides, fitSize, type ShowcaseGame } from '../designs';
 import { addThemeArt, themeGround, type ArtContext } from '../theme';
 import { finish, finishSlide, framed, kit } from './ukbtDeck';
@@ -244,7 +244,7 @@ export function convert(s: SFSlide, on: (g: Ground) => LayoutStyle, img: (p?: st
     case 'mindmap': return { slide: mindmapSlide(st, t, pairs(b)), ground: g };
     case 'keyfact': return { slide: keyfactSlide(st, t, s.body ?? '', sub, b), ground: g };
     case 'orgchart': return { slide: orgchartSlide(st, t, triples(b)), ground: g };
-    case 'stats': return { slide: statsSlide(st, t, triples(b).map(([label, value, note]) => [value, note ? `${label} — ${note}` : label] as [string, string]), s.body ?? ''), ground: g };
+    case 'stats': return { slide: s.design?.statStyle === 'panels' ? statPanelsSlide(st, t, sub, triples(b), !!s.progressive) /* design.statStyle 'panels': label, number, note and source apart */ : statsSlide(st, t, triples(b).map(([label, value, note]) => [value, note ? `${label} — ${note}` : label] as [string, string]), s.body ?? ''), ground: g };
     case 'compare': {
       // SlideForge writes the two headings with a tab between them; a hand-typed one may use a bar.
       const heads = (sub.split(/\t|\|/).map((x) => x.trim()) as [string, string]);

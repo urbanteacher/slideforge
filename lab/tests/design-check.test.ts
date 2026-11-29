@@ -42,6 +42,12 @@ test('text that has shrunk to fit is a slide to split', () => {
   assert.ok(said.some((t) => /has shrunk to \d+% of its size to fit.*split it/.test(t)), said.join(' | '));
 });
 
+test('a display figure that shrank but still reads large is not a slide to split', () => {
+  // A 160px number drawn at about 60px to fit its panel: smaller than set, still far above the floor.
+  const said = designCheck(slide([text('Number', '87 → 59', 160, '#161616', { fit: 'shrink' }, { x: 100, y: 100, w: 300, h: 160, rot: 0 })]), deck);
+  assert.ok(!said.some((t) => /has shrunk/.test(t)), said.join(' | '));
+});
+
 test('text that still runs past its box at the floor is said, and nothing shrinks under 36px', () => {
   const long = 'word '.repeat(200);
   const layer = text('Body', long, 64, '#161616', { fit: 'shrink' }, { x: 100, y: 100, w: 800, h: 300, rot: 0 });

@@ -1,18 +1,19 @@
 // Design rules the editor checks (BACKLOG CS-02, from Claude Slides' written rules): what makes a slide hard to read
 // from the back of the room, said in the Slide panel with what to do. Nothing is refused or changed. The rules:
 //   - no text under 36px (18pt) on a 1080-high slide, the floor the fitting holds to (engine FLOOR_PX); the header
-//     and footer are left out;
+//     and footer, and the theme's own small marks (a brand eyebrow), are left out;
 //   - text holds 4.5:1 contrast on what is behind it, compared unrounded as WCAG says; 3:1 at 44px and up. That
 //     size is a projection rule, stricter than WCAG's large text (24px, or 18.7px bold): words read from the back
 //     of a room need more than words read at a desk;
-//   - text that has had to shrink to fit is a slide with too much on it: split it, rather than shrinking the words;
+//   - text that has had to shrink to fit is a slide with too much on it: split it, rather than shrinking the words.
+//     Only when what is left is near the floor (under 1.5 times it): a 150px figure drawn at 60px still reads;
 //   - text that runs past its box even at the floor is said too: it is drawn over whatever is under it;
 //   - a lesson with more than six text sizes no longer reads as one design (four or five is the aim).
 import type { Deck, Layer, Slide } from '../core';
 import { FLOOR_PX, getAssetVersion, groupSizes, overflowAt, shrinks, textSize } from '../engine';
 import { contrast } from '../theme';
 
-export const DESIGN_RULES = { minPx: FLOOR_PX, contrast: 4.5, largeContrast: 3, largePx: 44, shrunk: 0.8, sizes: 6 };
+export const DESIGN_RULES = { minPx: FLOOR_PX, contrast: 4.5, largeContrast: 3, largePx: 44, shrunk: 0.8, shrunkReadable: FLOOR_PX * 1.5, sizes: 6 };
 
 const HEX = /^#[0-9a-f]{6}$/i;
 
@@ -85,6 +86,12 @@ function behind(slide: Slide, l: Layer): string | null {
   return hexOf(slide.background);
 }
 
+/** The first few words of a layer, to name it by: "Kerbside monitors stand right…". */
+function opening(words: string): string {
+  const w = words.replace(/\s+/g, ' ').trim().split(' ');
+  return w.length > 4 ? `${w.slice(0, 4).join(' ')}…` : w.join(' ');
+}
+
 /** The size a text layer is drawn at, on a 1080-high slide, after its fit and its fit group. */
 function drawnPx(l: Layer, groups: Map<string, number>, deckH: number): number {
   const own = textSize(l);
@@ -100,14 +107,17 @@ export function designCheck(slide: Slide, deck: Pick<Deck, 'height'>): string[] 
   for (const l of slide.layers) {
     const t = textOf(l);
     if (!t) continue;
-    const name = l.name || 'Text';
+    // A layout names most of its words just "Text": say which words, so the note can be found on the slide.
+    const name = !l.name || /^(text|body)$/i.test(l.name) ? `${l.name || 'Text'}: ${opening(t.words)}` : l.name;
     const px = drawnPx(l, groups, deck.height);
     const set = Number(l.params.size ?? 0);
-    if (px < r.minPx) out.push(`“${name}” is drawn at ${Math.round(px)}px, under the ${r.minPx}px the back of the room can read. Make it larger, or move it to the notes.`);
+    // The theme's own small marks (NU London's brand eyebrow, 18px tracked capitals) are page furniture, like the
+    // header and footer: not words the room has to read, so they are left out of the size rule.
+    if (px < r.minPx && !l.name.startsWith('Theme · ')) out.push(`“${name}” is drawn at ${Math.round(px)}px, under the ${r.minPx}px the back of the room can read. Make it larger, or move it to the notes.`);
     const over = shrinks(l) ? overflowAt(l, (px * deck.height) / 1080) : 0;
     if (over > Math.max(6, px * 0.3)) {
       out.push(`“${name}” runs ${Math.round((over * 1080) / deck.height)}px past its box, even at the smallest size the room can read. Cut some words, or split the slide.`);
-    } else if (shrinks(l) && set > 0 && px < set * r.shrunk * (1080 / deck.height)) {
+    } else if (shrinks(l) && set > 0 && px < set * r.shrunk * (1080 / deck.height) && px < r.shrunkReadable) {
       out.push(`“${name}” has shrunk to ${Math.round((px / ((set * 1080) / deck.height)) * 100)}% of its size to fit. There is too much on the slide: split it rather than shrinking the words.`);
     }
     const ground = behind(slide, l);

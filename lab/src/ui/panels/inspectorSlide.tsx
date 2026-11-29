@@ -54,7 +54,7 @@ function LimitsNote() {
   const slide = useStore(slideOf);
   const all = limitsOf(slide);
   if (!all.length) return null;
-  return <div className="inline-warn slide-limits" role="status">{all.map((t) => <p key={t}>{t}</p>)}</div>;
+  return <div className="inline-warn slide-limits" role="status">{all.map((t, i) => <p key={i}>{t}</p>)}</div>;
 }
 
 /** The design rules this slide breaks (designs/designCheck.ts, CS-02), and the lesson's type scale, said only when
@@ -70,7 +70,8 @@ function DesignNote() {
   if (!all.length) return null;
   return (
     <Section title="Design check">
-      <div className="design-notes" role="status">{all.map((t) => <p key={t}>{t}</p>)}</div>
+      {/* Keyed by place, not by words: two notes can say the same thing, and a repeated key left the last slide's notes behind. */}
+      <div className="design-notes" role="status">{all.map((t, i) => <p key={i}>{t}</p>)}</div>
     </Section>
   );
 }

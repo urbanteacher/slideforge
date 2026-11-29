@@ -1,0 +1,180 @@
+{
+ "source": "London Air Quality Network (api.erg.ic.ac.uk): NO₂ annual mean, µg/m³, monitors with at least 75% data capture, fetched 7 Nov 2026 for Week 9",
+ "rows": 1215,
+ "monitors": 163,
+ "years": [
+  2010,
+  2025
+ ],
+ "types": {
+  "Roadside": 632,
+  "Urban Background": 268,
+  "Kerbside": 126,
+  "Suburban": 121,
+  "Industrial": 68
+ },
+ "my1": {
+  "2010": 98,
+  "2011": 97,
+  "2012": 94,
+  "2013": 85,
+  "2014": 94,
+  "2015": 88,
+  "2016": 89,
+  "2017": 84,
+  "2018": 85,
+  "2019": 63,
+  "2020": 44,
+  "2021": 43,
+  "2022": 42,
+  "2023": 42,
+  "2024": 32,
+  "2025": 31
+ },
+ "bx1": {
+  "2010": 31,
+  "2011": 29,
+  "2012": 29,
+  "2013": 28,
+  "2014": 27,
+  "2015": 26,
+  "2016": 25,
+  "2017": 25,
+  "2018": 23,
+  "2019": 22,
+  "2020": 19,
+  "2021": 19,
+  "2022": 18,
+  "2023": 16,
+  "2024": 14,
+  "2025": 16
+ },
+ "my1Change": -68,
+ "bx1Change": -48,
+ "my1Drop": 67,
+ "bx1Drop": 15,
+ "my1Flat": [
+  44,
+  42
+ ],
+ "monitorsPerYear": {
+  "2010": 87,
+  "2011": 76,
+  "2012": 69,
+  "2013": 75,
+  "2014": 66,
+  "2015": 70,
+  "2016": 76,
+  "2017": 81,
+  "2018": 78,
+  "2019": 89,
+  "2020": 83,
+  "2021": 90,
+  "2022": 81,
+  "2023": 74,
+  "2024": 61,
+  "2025": 59
+ },
+ "meanAll": [
+  54.0,
+  22.2
+ ],
+ "steadyMonitors": 10,
+ "meanSteady": [
+  49.6,
+  20.6
+ ],
+ "kerbCount": {
+  "2010": 12,
+  "2011": 8,
+  "2012": 7,
+  "2013": 7,
+  "2014": 7,
+  "2015": 9,
+  "2016": 10,
+  "2017": 10,
+  "2018": 7,
+  "2019": 9,
+  "2020": 8,
+  "2021": 8,
+  "2022": 6,
+  "2023": 6,
+  "2024": 5,
+  "2025": 7
+ },
+ "kerbFew": [
+  2022,
+  2023,
+  2024
+ ],
+ "boroughs": 33,
+ "noMonitor2025": [
+  "Barking and Dagenham",
+  "Barnet",
+  "City of London",
+  "Hackney",
+  "Hammersmith and Fulham",
+  "Harrow",
+  "Hillingdon",
+  "Hounslow",
+  "Kingston upon Thames",
+  "Redbridge",
+  "Sutton",
+  "Waltham Forest"
+ ],
+ "oneMonitor2025": [
+  "Bromley",
+  "Croydon",
+  "Kensington and Chelsea",
+  "Lewisham",
+  "Merton",
+  "Southwark"
+ ],
+ "hoursForCapture": 6570,
+ "limit": 40,
+ "overLimit2025": 1,
+ "monitors2025": 59,
+ "evaluate": {
+  "last": 2025,
+  "value": 31,
+  "since": 2024,
+  "said": "31 in 2025: under the limit since 2024"
+ },
+ "kinds": {
+  "Industrial": {
+   "monitors": 9,
+   "perYear": [
+    2,
+    6
+   ]
+  },
+  "Kerbside": {
+   "monitors": 15,
+   "perYear": [
+    5,
+    12
+   ]
+  },
+  "Roadside": {
+   "monitors": 87,
+   "perYear": [
+    29,
+    51
+   ]
+  },
+  "Suburban": {
+   "monitors": 12,
+   "perYear": [
+    4,
+    10
+   ]
+  },
+  "Urban Background": {
+   "monitors": 40,
+   "perYear": [
+    11,
+    24
+   ]
+  }
+ }
+}

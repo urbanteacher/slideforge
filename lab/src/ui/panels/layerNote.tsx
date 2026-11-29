@@ -17,7 +17,7 @@ export function LayerDesignNote({ layerId, name }: { layerId: string; name: stri
   if (!notes.length) return null;
   return (
     <div className="layer-note" role="status">
-      {notes.map((t) => <p key={t}><AlertTriangle size={13} />{t.replace(/^“[^”]*” /, 'This ')}</p>)}
+      {notes.map((t, i) => <p key={i}><AlertTriangle size={13} />{t.replace(/^“[^”]*” /, 'This ')}</p>)}
     </div>
   );
 }

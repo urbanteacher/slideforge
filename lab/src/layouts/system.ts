@@ -204,6 +204,41 @@ export function statsSlide(st: LayoutStyle, title: string, stats: Pair[], takeaw
   ]);
 }
 
+/**
+ * Two to four numbers, each on its own panel: what it counts as a small label on top, the number set
+ * large, and what it means beneath. The source sits under the panels, so a figure is never on screen
+ * without where it came from. Built a panel per click when `progressive`.
+ */
+export function statPanelsSlide(st: LayoutStyle, title: string, source: string, stats: [string, string, string][], progressive = false): Slide {
+  const shown = stats.slice(0, 4), n = Math.max(2, shown.length), span = 12 / n;
+  const sourceH = source ? 56 : 0, room = CONTENT_FOOT - CONTENT_TOP - (source ? sourceH + 24 : 0);
+  const pad = 36, labelH = 96, numberY = pad + labelH + 8, numberH = 150, ruleY = numberY + numberH + 18;
+  // Panels as tall as the fullest note needs, the set centred: no well of empty panel under short notes.
+  const noteW = (12 / n) * GRID.stepX - GRID.gutter - pad * 2;
+  const noteH = (px: number) => Math.max(...shown.map(([, , note]) => contentHeight({ kind: 'text', params: { text: note, font: st.body, size: px, weight: '400', lineHeight: 1.3 } }, noteW) ?? px * 2.6));
+  let notePx = 44;
+  while (notePx > 36 && ruleY + 34 + noteH(notePx) + pad > room) notePx -= 2;
+  const h = Math.min(room, Math.ceil(ruleY + 34 + noteH(notePx) + pad)), top = CONTENT_TOP + Math.round((room - h) / 2);
+  const click: Partial<Layer['anim']> = progressive ? { trigger: 'onClick', delay: 0 } : {};
+  const withIt: Partial<Layer['anim']> = progressive ? { trigger: 'afterPrev', delay: 0, duration: 0.4 } : {};
+  const layers: Layer[] = [titleRow(st, title), titleBar(st)];
+  shown.forEach(([label, value, note], i) => {
+    const b = { ...cell(1 + i * span, 5, span, 1), y: top, h };
+    const card = panel(st, b, 'Stat panel');
+    card.anim = { ...card.anim, ...click };
+    const parts = [
+      text('Stat label', label, inset(b, pad, pad, labelH), { font: st.body, weight: '700', size: 36, color: st.muted, uppercase: true, tracking: 0.04, lineHeight: 1.2, fit: 'shrink', fitGroup: 'stat-labels' }, after(0.1)),
+      text('Number', value, inset(b, pad, numberY, numberH), { font: st.display, weight: '700', size: 150, color: st.accent, lineHeight: 1, tracking: -0.02, fit: 'fill', fitGroup: 'stat-numbers' }, { type: 'zoomIn', duration: 0.7, easing: 'cubicOut' }),
+      rule(st, { ...inset(b, pad, ruleY, 6), w: 96 }),
+      body(st, note, inset(b, pad, ruleY + 34, h - ruleY - 34 - pad), notePx, { color: st.ink, lineHeight: 1.3, fit: 'shrink', fitGroup: 'stat-notes' }),
+    ];
+    for (const p of parts) p.anim = { ...p.anim, ...withIt };
+    layers.push(card, ...parts);
+  });
+  if (source) layers.push(text('Source', source, { ...cell(1, 5, 12, 1), y: CONTENT_FOOT - sourceH, h: sourceH }, { font: st.body, weight: '500', size: 36, color: st.muted, lineHeight: 1.3, fit: 'shrink' }, after(0.4)));
+  return slide(st, 'Stat panels', layers);
+}
+
 /** Two columns compared row by row, under a header naming each. */
 export function compareSlide(st: LayoutStyle, title: string, heads: [string, string], rows: [string, string, string][]): Slide {
   const headH = 64;

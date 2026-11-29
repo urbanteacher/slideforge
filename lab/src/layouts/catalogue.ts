@@ -4,7 +4,7 @@ import { after, colours, credit, item, picture, rule, slide, statement, text } f
 import { columnsSlide, funnelSlide, introductionSlide, mindmapSlide, orgchartSlide, quoteSlide, railSlide, sectionEditorialSlide, sectionFrameSlide, sidecarTitleSlide, timelineSlide } from './rich';
 import { timedSlide } from './show';
 import { cell, type LayoutDef } from './style';
-import { bulletsSlide, cardsSlide, chartSlide, compareSlide, journeySlide, keyfactSlide, keywordsSlide, sectionSlide, splitSlide, statsSlide, tableSlide, titleSlide } from './system';
+import { bulletsSlide, cardsSlide, chartSlide, compareSlide, journeySlide, keyfactSlide, keywordsSlide, sectionSlide, splitSlide, statPanelsSlide, statsSlide, tableSlide, titleSlide } from './system';
 import { SCALE } from './scale';
 
 export const LAYOUTS: LayoutDef[] = [
@@ -101,6 +101,10 @@ export const LAYOUTS: LayoutDef[] = [
   {
     id: 'stats', name: 'Stats', group: 'Infographic', blurb: 'The numbers that matter, set large, with a takeaway.',
     make: (st) => statsSlide(st, 'The numbers that matter', [['92%', 'read the chart title first'], ['48%', 'found the legend'], ['3 of 5', 'asked a follow-up']], 'Most read the title first — so put the finding in it.'),
+  },
+  {
+    id: 'stat-panels', name: 'Stat panels', group: 'Infographic', blurb: 'Numbers on panels, each with what it counts and what it means, and the source beneath.',
+    make: (st) => statPanelsSlide(st, 'The numbers that matter', 'Source: [source __]', [['Read the title first', '92%', 'of readers, before anything else on the chart'], ['Found the legend', '48%', 'so half missed what the colours meant'], ['Asked a follow-up', '3 of 5', 'when the finding was in the title']]),
   },
   {
     id: 'compare', name: 'Compare', group: 'Infographic', blurb: 'Two columns, row by row.',

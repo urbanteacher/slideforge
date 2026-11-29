@@ -64,10 +64,12 @@ export function revealSlide(st: LayoutStyle, spec: RevealSpec): Slide {
   const top = spec.sub ? subY + 72 : subY + 20, foot = 1014 - 50 - 76;
   const rh = Math.min((spec.max ?? 120) * K, (foot - top) / n);
   const iconX = 104 * K, nameX = (spec.nameX ?? 160) * K, sayX = (spec.sayX ?? spec.nameX ?? 160) * K, tagX = (spec.tagX ?? 470) * K;
-  const textX = (spec.textX ?? (rows.some((r) => r.tag) ? 712 : 470)) * K;
+  // A tag's pill is as wide as its words: bold, tracked capitals at the floor size take about 18 units a letter
+  // (13 left "ABSTRACTION" wider than its pill). The answer starts after the widest pill, never under it.
+  const tagW = Math.max(60, ...rows.filter((r) => r.tag).map((r) => r.tag!.text.length * 18 + 44)) * K;
+  const textX = Math.max((spec.textX ?? (rows.some((r) => r.tag) ? 712 : 470)) * K, rows.some((r) => r.tag) ? tagX + tagW + 24 * K : 0);
   // Never under the floor: a row of words is read from the back of the room like any other.
   const size = Math.max(SCALE.min, (spec.size ?? 21) * K), saySize = Math.max(SCALE.min, (spec.saySize ?? 19) * K);
-  const tagW = Math.max(60, ...rows.filter((r) => r.tag).map((r) => r.tag!.text.length * 13 + 40)) * K;
   const rr = Math.min(32 * K, rh * 0.36);
   const build = spec.mode === 'build', clicks = clicksOf(spec, rows.length), mode = spec.dim === false ? 'on' : 'dim';
   const set = 'reveal-' + Math.random().toString(36).slice(2, 9);

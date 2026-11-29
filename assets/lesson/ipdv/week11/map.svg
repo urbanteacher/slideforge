@@ -1,0 +1,62 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1280 720" width="1280" height="720">
+<rect width="1280" height="720" fill="#fbfaf8"/>
+<text x="64" y="58" font-family="'Avenir Next', Avenir, 'Segoe UI', Arial, sans-serif" font-size="15" font-weight="700" letter-spacing="2.6" fill="#c8102e">TODAY</text>
+<text x="64" y="100" font-family="'Iowan Old Style', 'Palatino Linotype', Palatino, Georgia, serif" font-size="36" fill="#14181f">Two questions, five stops</text>
+<text x="510.5" y="160" font-family="'Avenir Next', Avenir, 'Segoe UI', Arial, sans-serif" font-size="20" font-weight="700" text-anchor="middle" fill="#c8102e" letter-spacing="2">IS IT FAIR? · ETHICS</text>
+<text x="992.5" y="160" font-family="'Avenir Next', Avenir, 'Segoe UI', Arial, sans-serif" font-size="20" font-weight="700" text-anchor="middle" fill="#0c3354" letter-spacing="2">DOES IT WORK? · EVALUATION</text>
+<line x1="64" y1="174" x2="746" y2="174" stroke="#c8102e" stroke-width="3"/>
+<line x1="769" y1="174" x2="1216" y2="174" stroke="#0c3354" stroke-width="3"/>
+<rect x="64" y="196" width="212" height="400" rx="10" fill="#fff" stroke="#d9d4ca"/>
+<circle cx="108" cy="248" r="26" fill="#c8102e"/>
+<text x="108" y="257" font-family="'Avenir Next', Avenir, 'Segoe UI', Arial, sans-serif" font-size="24" font-weight="700" text-anchor="middle" fill="#fff">1</text>
+<text x="84" y="318" font-family="'Iowan Old Style', 'Palatino Linotype', Palatino, Georgia, serif" font-size="25" font-weight="400" text-anchor="start" fill="#0c3354">True numbers,</text>
+<text x="84" y="348" font-family="'Iowan Old Style', 'Palatino Linotype', Palatino, Georgia, serif" font-size="25" font-weight="400" text-anchor="start" fill="#0c3354">false picture</text>
+<text x="84" y="396" font-family="'Avenir Next', Avenir, 'Segoe UI', Arial, sans-serif" font-size="18" font-weight="400" text-anchor="start" fill="#14181f">Can true numbers</text>
+<text x="84" y="420" font-family="'Avenir Next', Avenir, 'Segoe UI', Arial, sans-serif" font-size="18" font-weight="400" text-anchor="start" fill="#14181f">mislead?</text>
+<line x1="84" y1="486" x2="256" y2="486" stroke="#d9d4ca"/>
+<text x="84" y="514" font-family="'Avenir Next', Avenir, 'Segoe UI', Arial, sans-serif" font-size="17" font-weight="600" text-anchor="start" fill="#c8102e">framing · dual axis</text>
+<text x="84" y="537" font-family="'Avenir Next', Avenir, 'Segoe UI', Arial, sans-serif" font-size="17" font-weight="600" text-anchor="start" fill="#c8102e">· the headline</text>
+<rect x="299" y="196" width="212" height="400" rx="10" fill="#fff" stroke="#d9d4ca"/>
+<circle cx="343" cy="248" r="26" fill="#c8102e"/>
+<text x="343" y="257" font-family="'Avenir Next', Avenir, 'Segoe UI', Arial, sans-serif" font-size="24" font-weight="700" text-anchor="middle" fill="#fff">2</text>
+<text x="319" y="318" font-family="'Iowan Old Style', 'Palatino Linotype', Palatino, Georgia, serif" font-size="25" font-weight="400" text-anchor="start" fill="#0c3354">How sure are</text>
+<text x="319" y="348" font-family="'Iowan Old Style', 'Palatino Linotype', Palatino, Georgia, serif" font-size="25" font-weight="400" text-anchor="start" fill="#0c3354">we?</text>
+<text x="319" y="396" font-family="'Avenir Next', Avenir, 'Segoe UI', Arial, sans-serif" font-size="18" font-weight="400" text-anchor="start" fill="#14181f">What does it owe</text>
+<text x="319" y="420" font-family="'Avenir Next', Avenir, 'Segoe UI', Arial, sans-serif" font-size="18" font-weight="400" text-anchor="start" fill="#14181f">the reader about</text>
+<text x="319" y="444" font-family="'Avenir Next', Avenir, 'Segoe UI', Arial, sans-serif" font-size="18" font-weight="400" text-anchor="start" fill="#14181f">doubt?</text>
+<line x1="319" y1="486" x2="491" y2="486" stroke="#d9d4ca"/>
+<text x="319" y="514" font-family="'Avenir Next', Avenir, 'Segoe UI', Arial, sans-serif" font-size="17" font-weight="600" text-anchor="start" fill="#c8102e">error bars · counts</text>
+<text x="319" y="537" font-family="'Avenir Next', Avenir, 'Segoe UI', Arial, sans-serif" font-size="17" font-weight="600" text-anchor="start" fill="#c8102e">· “estimate”</text>
+<rect x="534" y="196" width="212" height="400" rx="10" fill="#fff" stroke="#d9d4ca"/>
+<circle cx="578" cy="248" r="26" fill="#c8102e"/>
+<text x="578" y="257" font-family="'Avenir Next', Avenir, 'Segoe UI', Arial, sans-serif" font-size="24" font-weight="700" text-anchor="middle" fill="#fff">3</text>
+<text x="554" y="318" font-family="'Iowan Old Style', 'Palatino Linotype', Palatino, Georgia, serif" font-size="25" font-weight="400" text-anchor="start" fill="#0c3354">Who is left</text>
+<text x="554" y="348" font-family="'Iowan Old Style', 'Palatino Linotype', Palatino, Georgia, serif" font-size="25" font-weight="400" text-anchor="start" fill="#0c3354">out?</text>
+<text x="554" y="396" font-family="'Avenir Next', Avenir, 'Segoe UI', Arial, sans-serif" font-size="18" font-weight="400" text-anchor="start" fill="#14181f">Who could it hurt,</text>
+<text x="554" y="420" font-family="'Avenir Next', Avenir, 'Segoe UI', Arial, sans-serif" font-size="18" font-weight="400" text-anchor="start" fill="#14181f">or miss?</text>
+<line x1="554" y1="486" x2="726" y2="486" stroke="#d9d4ca"/>
+<text x="554" y="514" font-family="'Avenir Next', Avenir, 'Segoe UI', Arial, sans-serif" font-size="17" font-weight="600" text-anchor="start" fill="#c8102e">gaps · small</text>
+<text x="554" y="537" font-family="'Avenir Next', Avenir, 'Segoe UI', Arial, sans-serif" font-size="17" font-weight="600" text-anchor="start" fill="#c8102e">numbers · alt text</text>
+<rect x="769" y="196" width="212" height="400" rx="10" fill="#fff" stroke="#d9d4ca"/>
+<circle cx="813" cy="248" r="26" fill="#0c3354"/>
+<text x="813" y="257" font-family="'Avenir Next', Avenir, 'Segoe UI', Arial, sans-serif" font-size="24" font-weight="700" text-anchor="middle" fill="#fff">4</text>
+<text x="789" y="318" font-family="'Iowan Old Style', 'Palatino Linotype', Palatino, Georgia, serif" font-size="25" font-weight="400" text-anchor="start" fill="#0c3354">Where can it</text>
+<text x="789" y="348" font-family="'Iowan Old Style', 'Palatino Linotype', Palatino, Georgia, serif" font-size="25" font-weight="400" text-anchor="start" fill="#0c3354">go wrong?</text>
+<text x="789" y="396" font-family="'Avenir Next', Avenir, 'Segoe UI', Arial, sans-serif" font-size="18" font-weight="400" text-anchor="start" fill="#14181f">At which level did</text>
+<text x="789" y="420" font-family="'Avenir Next', Avenir, 'Segoe UI', Arial, sans-serif" font-size="18" font-weight="400" text-anchor="start" fill="#14181f">it fail?</text>
+<line x1="789" y1="486" x2="961" y2="486" stroke="#d9d4ca"/>
+<text x="789" y="514" font-family="'Avenir Next', Avenir, 'Segoe UI', Arial, sans-serif" font-size="17" font-weight="600" text-anchor="start" fill="#0c3354">nested model ·</text>
+<text x="789" y="537" font-family="'Avenir Next', Avenir, 'Segoe UI', Arial, sans-serif" font-size="17" font-weight="600" text-anchor="start" fill="#0c3354">threats · checks</text>
+<rect x="1004" y="196" width="212" height="400" rx="10" fill="#fff" stroke="#d9d4ca"/>
+<circle cx="1048" cy="248" r="26" fill="#0c3354"/>
+<text x="1048" y="257" font-family="'Avenir Next', Avenir, 'Segoe UI', Arial, sans-serif" font-size="24" font-weight="700" text-anchor="middle" fill="#fff">5</text>
+<text x="1024" y="318" font-family="'Iowan Old Style', 'Palatino Linotype', Palatino, Georgia, serif" font-size="25" font-weight="400" text-anchor="start" fill="#0c3354">Watch someone</text>
+<text x="1024" y="348" font-family="'Iowan Old Style', 'Palatino Linotype', Palatino, Georgia, serif" font-size="25" font-weight="400" text-anchor="start" fill="#0c3354">read it</text>
+<text x="1024" y="396" font-family="'Avenir Next', Avenir, 'Segoe UI', Arial, sans-serif" font-size="18" font-weight="400" text-anchor="start" fill="#14181f">Does it work for a</text>
+<text x="1024" y="420" font-family="'Avenir Next', Avenir, 'Segoe UI', Arial, sans-serif" font-size="18" font-weight="400" text-anchor="start" fill="#14181f">reader?</text>
+<line x1="1024" y1="486" x2="1196" y2="486" stroke="#d9d4ca"/>
+<text x="1024" y="514" font-family="'Avenir Next', Avenir, 'Segoe UI', Arial, sans-serif" font-size="17" font-weight="600" text-anchor="start" fill="#0c3354">glance test ·</text>
+<text x="1024" y="537" font-family="'Avenir Next', Avenir, 'Segoe UI', Arial, sans-serif" font-size="17" font-weight="600" text-anchor="start" fill="#0c3354">think-aloud ·</text>
+<text x="1024" y="560" font-family="'Avenir Next', Avenir, 'Segoe UI', Arial, sans-serif" font-size="17" font-weight="600" text-anchor="start" fill="#0c3354">review</text>
+<text x="64" y="656" font-family="'Avenir Next', Avenir, 'Segoe UI', Arial, sans-serif" font-size="19" font-weight="400" text-anchor="start" fill="#5a6572">Every example is on London’s air, the Week 9 file. Each stop ends with questions for your own AE2 data: the answers are yours.</text>
+</svg>
