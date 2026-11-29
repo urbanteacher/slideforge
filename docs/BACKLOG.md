@@ -864,6 +864,16 @@ The analysis is [claude-slides-lessons.md](claude-slides-lessons.md): what the s
 
 ## Change log
 
+### 29 November 2026 — IPDV Week 11: Is it fair? Does it work? (ethics and evaluation)
+
+- **The lecture.** 56 slides, built by `tools/build-ipdv-week11.js` (key `ipdv-ethics-w11`), with a tutorial and a chart-audit activity. It works on London's air, not the AE2 topic. It asks two questions: is it fair (ethics), and does it work (evaluation). It has five stops, a recap that asks before it shows at each stop, the AE2 peer review from the brief, and the course route with Week 12 (web apps and AI) as the final week. The coverage map shows its gaps in two greys and never in a colour that reads as clean air or as danger. Plan and change log: [ipdv-week11-plan.md](ipdv-week11-plan.md).
+- **Shared pieces it needed.**
+  - The code-and-chart demo can show a notebook cell's output beside the code, with a caption band (`chart: 'output'`, `src/figures/codechart.js`).
+  - A classic deck's stats slide can ask for the Stat panels layout (`design.statStyle: 'panels'`).
+  - A reveal's tag pill is sized from its letters.
+  - The design check leaves the theme's brand eyebrow out of the size rule, and warns about shrinking only below 54px.
+  - The slide panel's notes are keyed by place, so one slide's notes no longer stay on the next.
+
 ### 20 November 2026 — Wave 4 of the first-run review (polish)
 
 - **Plain labels:** the editor's animation, layer and spacing labels are in plain words.
